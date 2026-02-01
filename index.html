@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميزان الذهب | منصة تعليم الشعر العربي والعروض</title>
+    <style>
+        :root {
+            --primary-color: #5d4037; /* لون بني كلاسيكي للوقار */
+            --secondary-color: #d84315; /* لون قرميدي للحيوية */
+            --accent-color: #fbc02d; /* لون ذهبي للإضاءة */
+            --bg-color: #fafafa;
+            --text-color: #212121;
+            --light-white: #ffffff;
+            --verse-bg: #fff3e0;
+        }
+
+        body {
+            font-family: 'Amiri', 'Segoe UI', serif; /* خط أميري يناسب الشعر */
+            line-height: 2;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #3e2723);
+            color: var(--light-white);
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 { margin: 0; font-size: 2.8rem; letter-spacing: 1px; }
+        header p { font-size: 1.3rem; opacity: 0.9; margin-top: 10px; }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            background: var(--light-white);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.06);
+            margin-bottom: 40px;
+            border-right: 6px solid var(--accent-color);
+            position: relative;
+        }
+
+        h2 { color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 15px; margin-top: 40px; }
+        h3 { color: var(--secondary-color); margin-top: 30px; font-weight: bold; }
+
+        /* Roadmap */
+        .roadmap {
+            display: flex;
+            justify-content: space-around;
+            background: #efebe9;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            border: 1px solid #d7ccc8;
+        }
+        .roadmap-item {
+            text-align: center;
+            flex: 1;
+            min-width: 140px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .roadmap-arrow { color: var(--secondary-color); font-size: 1.5em; }
+
+        /* Lesson Card Styling */
+        .unit-block { margin-bottom: 60px; }
+        
+        .lesson-card {
+            background: var(--light-white);
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .lesson-meta {
+            font-size: 0.9em;
+            color: #8d6e63;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .concept-box {
+            background-color: #e0f2f1;
+            padding: 20px;
+            border-radius: 6px;
+            border-right: 5px solid #00695c;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        .verse-example {
+            background-color: var(--verse-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed var(--secondary-color);
+            text-align: center;
+            font-weight: bold;
+            margin: 20px 0;
+            font-family: 'Amiri', serif;
+            font-size: 1.2em;
+        }
+
+        .warning-box {
+            background-color: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-right: 4px solid var(--secondary-color);
+        }
+
+        /* Scansion Table (Taqti') */
+        .scansion-table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        .scansion-table td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            background: #fff;
+        }
+        .scansion-row-text { font-weight: bold; color: var(--primary-color); }
+        .scansion-row-symbol { color: var(--secondary-color); font-family: monospace; font-size: 1.2em; }
+
+        /* Exercises Section */
+        .exercises-section {
+            margin-top: 25px;
+            border-top: 2px dashed #d7ccc8;
+            padding-top: 25px;
+        }
+
+        .exercise-item {
+            background: #fff;
+            padding: 18px;
+            border: 1px solid #eee;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+        .rubric-table th, .rubric-table td {
+            border: 1px solid #d7ccc8;
+            padding: 12px;
+            text-align: right;
+        }
+        .rubric-table th { background-color: #efebe9; color: var(--primary-color); }
+
+        .unit-summary {
+            background-color: var(--primary-color);
+            color: var(--light-white);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: #3e2723;
+            color: #bcaaa4;
+            margin-top: 60px;
+            font-size: 0.9em;
+        }
+
+        .citation { font-size: 0.7em; vertical-align: super; color: #795548; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h1>ميزان الذهب لتعليم الشعر</h1>
+    <p>منهج تفاعلي من الكتابة العروضية إلى القصيدة الحرة</p>
+</header>
+
+<div class="container">
+
+    <section class="intro-section">
+        <h2>🏛️ مدخل: الشعر هندسة الموسيقى</h2>
+        <p>
+            مرحباً بك أيها الشاعر. الشعر العربي ليس مجرد قوافٍ مرصوصة، بل هو "علم موسيقي" دقيق له موازين وقواعد وضعها الخليل بن أحمد الفراهيدي. في هذا المنهج، لن نحفظ البحور حفظاً أصم، بل سنتعلم كيف "ندندن" الشعر ونزنه بآذاننا قبل أصابعنا.
+        </p>
+        <p>
+            سنجمع هنا بين **أصالة العمود** (الشعر التقليدي) و **مرونة التفعيلة** (الشعر الحر)، لنخرج بقلم قادر على الرقص على مختلف الإيقاعات.
+        </p>
+        
+        <h3>🗺️ خريطة الطريق التعليمية:</h3>
+        <div class="roadmap">
+            <div class="roadmap-item">الوحدة 1: الأذن الموسيقية<br><small>(الكتابة العروضية)</small></div>
+            <div class="roadmap-arrow">⬅</div>
+            <div class="roadmap-item">الوحدة 2: بحور الشعر<br><small>(الميزان الخليلي)</small></div>
+            <div class="roadmap-arrow">⬅</div>
+            <div class="roadmap-item">الوحدة 3: الشعر الحر<br><small>(شعر التفعيلة)</small></div>
+            <div class="roadmap-arrow">⬅</div>
+            <div class="roadmap-item">مشروع الديوان</div>
+        </div>
+    </section>
+
+    <section class="unit-block">
+        <h2>📦 الوحدة الأولى: فك الشفرة (الكتابة العروضية)</h2>
+        
+        <article class="lesson-card">
+            <span class="lesson-meta">الدرس رقم (1) | المهارة: السمع قبل البصر</span>
+            <h3>قاعدة الذهب: ما يُنطق يُكتب</h3>
+            
+            <div class="concept-box">
+                <strong>المبدأ الأساسي:</strong> في العروض، لا قيمة للإملاء، العبرة بالصوت. القاعدة الذهبية تقول: "كل ما يُنطق يُكتب، وكل ما لا يُنطق يُحذف".
+            </div>
+
+            <p>لتحويل الكلام العادي إلى "نوتة موسيقية"، يجب أن نفكك الكلمات. الحرف المشدد بحرفين (أولهما ساكن)، والتنوين يصبح نوناً صريحة.</p>
+
+            <div class="verse-example">
+                المثال الإملائي: هذا قمرٌ مُنيرٌ في السَّماء<br>
+                ⬇️<br>
+                الكتابة العروضية: هاذا قمرن منيرن فس سماء
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ تنبيهات هامة للمبتدئين:</h4>
+                <ul>
+                    <li><strong>حروف تحذف:</strong> همزة الوصل في وسط الكلام (والشمس -> وش شمس)، واللام الشمسية.</li>
+                    <li><strong>حروف تزاد:</strong> التنوين (كتابٌ -> كتابن)، وحروف المد المحذوفة (هذا -> هاذا).</li>
+                </ul>
+            </div>
+
+            <div class="exercises-section">
+                <h4>📝 تدريبات "الأذن الموسيقية":</h4>
+                
+                <div class="exercise-item">
+                    <strong>1. التحويل الصوتي (10 درجات):</strong> حول الجملة التالية إلى كتابة عروضية دقيقة: "الشمسُ تشرقُ فوقَ الجبالِ العالية".
+                </div>
+                
+                <div class="exercise-item">
+                    <strong>2. فك التضعيف (10 درجات):</strong> اكتب الكلمات الآتية عروضياً: (مُدَّ - الحقُّ - لكنَّ).
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="unit-block">
+        <h2>📦 الوحدة الثانية: السباحة في البحور (الأوزان)</h2>
+
+        <article class="lesson-card">
+            <span class="lesson-meta">الدرس رقم (2) | التطبيق: بحر الكامل (إيقاع الحماسة)</span>
+            <h3>بحر الكامل: كَمُلَ الجمالُ من البحور الكاملُ</h3>
+            
+            <div class="concept-box">
+                <strong>مفتاح البحر:</strong> يعتمد هذا البحر على تكرار تفعيلة (مُتَفَاعِلُنْ) ست مرات (3 في كل شطر). إيقاعه قوي وحماسي.<br>
+                الوزن: مُتَفَاعِلُنْ مُتَفَاعِلُنْ مُتَفَاعِلُنْ ... مُتَفَاعِلُنْ مُتَفَاعِلُنْ مُتَفَاعِلُنْ
+            </div>
+
+            <h4>🎼 التشريح الموسيقي (التقطيع):</h4>
+            <table class="scansion-table">
+                <tr>
+                    <td>البيت</td>
+                    <td colspan="3">وإِذا صَحَوْتُ فَما أُقَصِّرُ عَن نَدىً</td>
+                </tr>
+                <tr>
+                    <td class="scansion-row-text">الكتابة</td>
+                    <td>وإِذا صَحَوْ</td>
+                    <td>تُ فَما أُقَصْ</td>
+                    <td>صِرُ عَن نَدىً</td>
+                </tr>
+                <tr>
+                    <td class="scansion-row-symbol">الرموز</td>
+                    <td>///0//0</td>
+                    <td>///0//0</td>
+                    <td>///0//0</td>
+                </tr>
+                <tr>
+                    <td class="scansion-row-text">التفعيلة</td>
+                    <td>مُتَفَاعِلُنْ</td>
+                    <td>مُتَفَاعِلُنْ</td>
+                    <td>مُتَفَاعِلُنْ</td>
+                </tr>
+            </table>
+
+            <div class="exercises-section">
+                <h4>📝 تدريبات النظم:</h4>
+                <div class="exercise-item">
+                    <strong>1. النظم على المنوال (10 درجات):</strong> أكمل البيت التالي على نفس الوزن (الكامل):<br>
+                    "يا طائرَ الشوقِ المسافرِ عُدْ لنا ... (أكمل الشطر الثاني بنفس الإيقاع)".
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="unit-block">
+        <h2>📦 الوحدة الثالثة: التمرد المنظم (الشعر الحر)</h2>
+
+        <article class="lesson-card">
+            <span class="lesson-meta">الدرس رقم (3) | المهارة: شعر التفعيلة</span>
+            <h3>كسر القوالب: موسيقى بلا قيود</h3>
+            
+            <div class="concept-box">
+                <strong>المفهوم:</strong> الشعر الحر (شعر التفعيلة) ليس نثراً. هو شعر موزون يعتمد على "وحدة التفعيلة" بدلاً من "وحدة البيت". يمكنك تكرار التفعيلة (مثلاً: فاعلاتن) أي عدد من المرات في السطر الواحد.
+            </div>
+
+            <p>رائدة هذا اللون نازك الملائكة وبدر شاكر السياب. المبدأ هو: دع المعنى يحدد طول السطر، وليس القالب.</p>
+
+            <div class="verse-example" style="text-align: right; line-height: 1.8;">
+                نموذج (على تفعيلة "فَعُولُنْ" - بحر المتقارب):<br>
+                أنامُ...<br>
+                على صدى ذكرى قديمةْ (فعولن فعولن فعولن فعولن)<br>
+                تطوفُ...<br>
+                وتغدو كغيمةْ (فعولن فعولن)<br>
+            </div>
+
+            <div class="exercises-section">
+                <h4>📝 تدريبات الشعر الحر:</h4>
+                <div class="exercise-item">
+                    <strong>1. البناء الحر (10 درجات):</strong> اختر تفعيلة (مُسْتَفْعِلُنْ) واكتب مقطعاً من 5 أسطر متفاوتة الطول، تعبر فيه عن "الغربة".
+                </div>
+
+                <h4>📊 معايير تقييم القصيدة (Rubric):</h4>
+                <table class="rubric-table">
+                    <tr>
+                        <th>المعيار (10 درجات)</th>
+                        <th>الوصف</th>
+                        <th>الدرجة</th>
+                    </tr>
+                    <tr>
+                        <td>سلامة الوزن</td>
+                        <td>هل التفعيلة سليمة موسيقياً ولم تنكسر؟</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>وحدة الصورة</td>
+                        <td>هل الصور الشعرية مترابطة وتخدم المعنى؟</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>عمق اللغة</td>
+                        <td>الابتعاد عن المباشرة واستخدام الرمز والإيحاء.</td>
+                        <td>3</td>
+                    </tr>
+                </table>
+            </div>
+        </article>
+
+        <div class="unit-summary">
+            <strong>ملخص الدورة:</strong> الشعر رحلة تبدأ بالأذن (السماع)، تمر بالعلم (العروض)، وتنتهي بالحرية (التفعيلة). لا تكسر الوزن إلا إذا كنت تتقنه، فالخروج عن القاعدة يحتاج إلى معلم بالقاعدة أولاً.
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة لمنصة "ميزان الذهب" التعليمية &copy; 2026 <br> تم إعداد المحتوى بناءً على مراجع العروض العربية المعتمدة</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
